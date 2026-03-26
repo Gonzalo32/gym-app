@@ -1,0 +1,57 @@
+[
+  {
+    "id": "user-001",
+    "name": "Carlos López",
+    "email": "carlos.lopez@antigravity.com",
+    "role": "professor",
+    "gymId": "gym-001",
+    "publicId": "AG-0001",
+    "isActive": true,
+    "createdAt": "2024-01-01T00:00:00.000Z",
+    "updatedAt": "2024-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "user-002",
+    "name": "Ana García",
+    "email": "ana.garcia@gmail.com",
+    "role": "student",
+    "gymId": "gym-001",
+    "publicId": "AG-1234",
+    "isActive": true,
+    "createdAt": "2024-01-15T00:00:00.000Z",
+    "updatedAt": "2024-01-15T00:00:00.000Z"
+  },
+  {
+    "id": "user-003",
+    "name": "Martín Rodríguez",
+    "email": "martin.rodriguez@gmail.com",
+    "role": "student",
+    "gymId": "gym-001",
+    "publicId": "AG-2345",
+    "isActive": true,
+    "createdAt": "2024-01-20T00:00:00.000Z",
+    "updatedAt": "2024-01-20T00:00:00.000Z"
+  },
+  {
+    "id": "user-004",
+    "name": "Valentina Torres",
+    "email": "vale.torres@gmail.com",
+    "role": "student",
+    "gymId": "gym-001",
+    "publicId": "AG-3456",
+    "isActive": true,
+    "createdAt": "2024-02-01T00:00:00.000Z",
+    "updatedAt": "2024-02-01T00:00:00.000Z"
+  },
+  {
+    "id": "user-005",
+    "name": "Lucas Fernández",
+    "email": "lucas.fernandez@gmail.com",
+    "role": "student",
+    "gymId": "gym-001",
+    "publicId": "AG-4567",
+    "isActive": true,
+    "createdAt": "2024-02-10T00:00:00.000Z",
+    "updatedAt": "2024-02-10T00:00:00.000Z"
+  }
+]
