@@ -3,7 +3,7 @@
 
 import { IExercise, IRoutine, IUser, CreateRoutineDto } from '@antigravity/shared';
 
-const BASE_URL = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:3001/api/v1';
+const BASE_URL = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:5000/api/v1';
 
 let authToken: string | null = null;
 
