@@ -4,6 +4,7 @@ import cors from 'cors';
 import exerciseRoutes from './modules/exercise/exercise.routes';
 import userRoutes from './modules/user/user.routes';
 import routineRoutes from './modules/routine/routine.routes';
+import authRoutes from './modules/auth/auth.routes';
 import { errorMiddleware } from './shared/middlewares/error.middleware';
 
 const app = express();
@@ -16,6 +17,7 @@ app.use(express.json());
 app.use('/api/v1/exercises', exerciseRoutes);
 app.use('/api/v1/users', userRoutes);
 app.use('/api/v1/routines', routineRoutes);
+app.use('/api/v1/auth', authRoutes);
 
 // ── Health check ────────────────────────────────────────────
 app.get('/health', (_req, res) => {

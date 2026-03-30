@@ -3,11 +3,25 @@
 
 import { IExercise, IRoutine, IUser, CreateRoutineDto } from '@antigravity/shared';
 
-const BASE_URL = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:3001/api/v1';
+const BASE_URL = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:5000/api/v1';
+
+let authToken: string | null = null;
+
+export const setAuthToken = (token: string | null) => {
+  authToken = token;
+};
 
 async function request<T>(path: string, options?: RequestInit): Promise<T> {
+  const headers: HeadersInit = {
+    'Content-Type': 'application/json',
+  };
+  
+  if (authToken) {
+    headers['Authorization'] = `Bearer ${authToken}`;
+  }
+
   const res = await fetch(`${BASE_URL}${path}`, {
-    headers: { 'Content-Type': 'application/json' },
+    headers: { ...headers, ...options?.headers },
     ...options,
   });
   const body = await res.json();
@@ -16,6 +30,13 @@ async function request<T>(path: string, options?: RequestInit): Promise<T> {
 }
 
 export const api = {
+  auth: {
+    mockLogin: (userId: string) => 
+      request<{ token: string; user: IUser }>('/auth/mock-login', {
+        method: 'POST',
+        body: JSON.stringify({ userId }),
+      }),
+  },
   exercises: {
     list: (search?: string, muscleGroup?: string) => {
       const params = new URLSearchParams();
@@ -30,6 +51,8 @@ export const api = {
   },
   routines: {
     list: () => request<IRoutine[]>('/routines'),
+    byStudent: (studentId: string) =>
+      request<IRoutine[]>(`/routines/student/${studentId}`),
     byProfessor: (professorId: string) =>
       request<IRoutine[]>(`/routines/professor/${professorId}`),
     create: (dto: CreateRoutineDto) =>

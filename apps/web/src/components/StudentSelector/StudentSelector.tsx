@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import styles from './StudentSelector.module.css';
 import { IUser } from '@antigravity/shared';
 import { api } from '@/lib/api';
@@ -28,6 +28,10 @@ export default function StudentSelector({ gymId, onSelect }: StudentSelectorProp
     }
   };
 
+  useEffect(() => {
+    load();
+  }, [gymId]);
+
   const filtered = students.filter(
     (s) =>
       s.name.toLowerCase().includes(search.toLowerCase()) ||
@@ -49,7 +53,6 @@ export default function StudentSelector({ gymId, onSelect }: StudentSelectorProp
           placeholder="Buscar por nombre o ID (ej: AG-1234)..."
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          onFocus={load}
         />
       </div>
 
